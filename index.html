@@ -10,10 +10,40 @@
             <h1>Generate a <br><span>Random Password</span></h1>
             <div class="display">
                 <input type="text" id="password" placeholder="Password">
-                <img src="images/copy.png">
+                <img src="images/copy.png" onclick="copyPassword()">
             </div>
-            <button><img src="images/generate.png">Generate Password</button>
+            <button onclick="createPassword()"><img src="images/generate.png">Generate Password</button>
 
         </div>
+        <script>
+            const passwordBox = document.getElementById("password");
+            const length = 12;
+
+            const upperCase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            const lowerCase = "abcdefghijklmnopqrstuvwxyz"
+            const number = "0123456789"
+            const symbol = "@#$%^&*()_+|~}{[]></-=";
+
+            const allChars = upperCase + lowerCase + number + symbol; //"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*()_+|~}{[]></-="
+
+            function createPassword(){
+                let password = "";
+                password += upperCase[Math.floor(Math.random() * upperCase.length)];  //password += pripoj znak k premenej password a ulož späť; upperCase[...] hranatá zátvorka [] = vyber znak podľa indexu (index = celé číslo od 0 do 25 (pre 26 písmen))
+                password += lowerCase[Math.floor(Math.random() * lowerCase.length)]; //Math.random()volá sa funkcia z objektu Math = vracia náhodné číslo od 0 po 1 (1 nie) napr. 0.0, 0.13, 0.56, 0.999;
+                password += number[Math.floor(Math.random() * number.length)];       //* upperCase.length = 26 (počet znakov v stringu) násobením dostaneme náhodné číslo od 0 po 25.999… Math.floor(...)zaokrúhli nadol na celé číslo
+                password += symbol[Math.floor(Math.random() * symbol.length)];
+
+                while(length > password.length){ //opakuj, kým aktuálny počet znakov v password je menší ako 12;Funkcia najprv pridá 4 znaky, jeden z každej kategórie; 12 > 4 → pravda → cyklus sa spustí
+                password += allChars[Math.floor(Math.random() * allChars.length)]; //Vo vnútri cyklu sa vyberá náhodný znak z allChars, ktorý je spojením všetkých kategórií; password += ... → pripojí znak k password
+                }                             //Cyklus sa opakuje, každýkrát sa pridá 1 znak, až kým password.length = 12, potom cyklus skonci
+                passwordBox.value = password; //passwordBox → HTML input element (<input id="password">); .value → vlastnosť, ktorá obsahuje text v inpute, Týmto riadkom sa do inputu vloží aktuálne heslo, aby ho používateľ videl
+            }              // value je vlastnosť, ktorá uchováva textový obsah inputu
+
+            function copyPassword(){
+                passwordBox.select(); //.select() = metóda input elementu, ktorá: vyberie (označí) celý text v inpute a vizuálne sa to prejaví, že text je modro označený
+                document.execCommand("copy"); //execCommand je (starsia) metóda dokumentu, nie samotného inputu; očakáva špecifické názvy príkazov a hovori prehliadacu vykonaj urcitu akciu na stranke a do zatvorky napisem prikaz
+            }
+        </script>
     </body>
 </html>
+
