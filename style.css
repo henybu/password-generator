@@ -45,6 +45,10 @@ body{
     cursor: pointer;
 }
 
+.display img:active{
+    transform: translateY(1px);;
+}
+
 .display input{
     border: 0;
     outline: 0;
@@ -69,4 +73,16 @@ body{
     padding: 16px 26px;
     border-radius: 5px;
     cursor: pointer;
+    box-shadow: 0 6px 15px rgba(1, 159, 85, 0.4);
+    transition: all 0.2s ease;
+}
+
+.container button:hover{
+    box-shadow: 0 10px 25px rgba(1, 159, 85, 0.6);
+    transform: translateY(-2px);
+}
+
+.container button:active{
+    box-shadow: 0 4px 8px rgba(1, 159, 85, 0.4);
+    transform: translateY(1px);
 }
